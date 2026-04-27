@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Spline Sans", ui-sans-serif, system-ui, sans-serif;
+  
+  /* High-Energy Play Theme Colors (Mockup Precise) */
+  --color-surface: #00161b;
+  --color-surface-dim: #001115;
+  --color-surface-bright: #003f4a;
+  --color-surface-container-lowest: #001115;
+  --color-surface-container-low: #001f25;
+  --color-surface-container: #00242a;
+  --color-surface-container-high: #002f37;
+  --color-surface-container-highest: #003b44;
+  --color-on-surface: #b4ecf9;
+  --color-on-surface-variant: #849495;
+  --color-outline: #849495;
+  --color-outline-variant: #3b494b;
+  --color-primary: #00dbe8;
+  --color-on-primary: #00363a;
+  --color-secondary: #03dcfc;
+  --color-on-secondary: #00363f;
+  --color-background: #00161b;
+  --color-on-background: #b4ecf9;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-background font-sans transition-colors duration-300 selection:bg-primary/30;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface-container rounded-2xl border border-outline-variant shadow-lg transition-all;
+  }
+  
+  .glass-nav {
+    @apply bg-surface-container-lowest border-r border-outline-variant;
+  }
+
+  .btn-primary {
+    @apply rounded-full bg-linear-to-r from-primary to-secondary px-6 py-3 text-on-primary font-black uppercase tracking-widest text-sm transition-all hover:scale-105 hover:shadow-[0_0_20px_rgba(0,219,232,0.4)] active:scale-95 cursor-pointer;
+  }
+
+  .btn-ghost {
+    @apply rounded-full border border-outline-variant px-6 py-2 text-on-surface-variant font-bold transition-all hover:bg-surface-container-low hover:text-primary active:scale-95 cursor-pointer;
+  }
+
+  .input-field {
+    @apply w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-3 text-sm text-on-surface focus:outline-none focus:border-primary transition-colors placeholder:text-on-surface-variant/50;
+  }
+}
+
+.dark {
+  --color-surface: #00161b;
+  --color-background: #00161b;
+  --color-on-background: #b4ecf9;
+}
+
+.light {
+  --color-surface: #f0fbfc;
+  --color-background: #f0fbfc;
+  --color-on-background: #001f25;
+  --color-surface-container: #e0f2f5;
+  --color-surface-container-high: #d0eef2;
+  --color-outline-variant: #b0ced4;
+  /* Adjust other light variants as needed */
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-surface;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/20 rounded-full hover:bg-primary/40;
+}

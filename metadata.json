@@ -1,0 +1,13 @@
+{
+  "name": "High-Energy Play Portal",
+  "description": "A vibrant gaming hub featuring Connect 4, Tic Tac Toe, and Rock Paper Scissors with AI support and glassmorphic design.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "AI-Powered Games",
+    "Glassmorphic UI",
+    "Local Multi-player"
+  ]
+}
